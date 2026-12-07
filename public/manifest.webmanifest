@@ -1,12 +1,12 @@
 {
   "id": "/",
-  "name": "Grade 8 English Final Review",
-  "short_name": "English Review",
+  "name": "English Class 2026-2027",
+  "short_name": "English Class",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f2f5fb",
-  "theme_color": "#152b54",
+  "background_color": "#f8f6fb",
+  "theme_color": "#302046",
   "icons": [
     {
       "src": "/classroom-icon-192.png",

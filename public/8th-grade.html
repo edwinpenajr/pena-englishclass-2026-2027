@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Practice for the eighth-grade English final with eight self-checking review stations.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#152b54">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/classroom-icon-192.png">
+<link rel="apple-touch-icon" href="/classroom-icon-192.png">
+<title>Grade 8 English Final Review</title>
+<style>
+:root { color-scheme: light; --ink: #162943; --muted: #46596f; --blue: #2447be; --line: #dce4f1; --paper: #f2f5fb; --white: #fff; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+header { background: #152b54; color: white; padding: 2.5rem max(1rem, calc((100% - 74rem) / 2)); }
+header .home-link { display: inline-block; color: #e2eaff; font-weight: 650; margin-bottom: .9rem; text-underline-offset: .2em; }
+header p { margin: .25rem 0 0; color: #e2eaff; }
+h1 { margin: .15rem 0 .5rem; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.06; letter-spacing: -.035em; }
+h2 { margin: 0; line-height: 1.2; font-size: clamp(1.55rem, 4vw, 2.3rem); }
+h3 { margin: 0 0 .45rem; }
+.layout { width: min(74rem, calc(100% - 2rem)); margin: 1.3rem auto 3rem; display: grid; grid-template-columns: minmax(15.6rem, 1fr) minmax(0, 2.6fr); gap: 1.25rem; align-items: start; }
+nav, .station, .exit { background: var(--white); border: 1px solid var(--line); border-radius: 1rem; padding: clamp(.9rem, 3vw, 2rem); }
+nav { padding: .95rem; position: sticky; top: 1rem; }
+nav p { margin: .1rem 0 .6rem; font-weight: 700; }
+progress { display: block; width: 100%; height: .65rem; accent-color: var(--blue); margin: 0 0 .8rem; }
+#links { display: grid; gap: .3rem; }
+button, textarea { font: inherit; color: inherit; }
+button { padding: .5rem .78rem; background: #fff; font-weight: 650; border: 1px solid #aebdd5; border-radius: .58rem; cursor: pointer; min-height: 42px; }
+button:hover, button[aria-current="step"] { background: #eaf0ff; border-color: var(--blue); }
+button.primary { color: white; background: var(--blue); border-color: var(--blue); }
+button.primary:hover { background: #173596; }
+nav button { text-align: left; }
+:focus-visible { outline: 3px solid #a43e0d; outline-offset: 3px; }
+.focus { color: var(--muted); margin: .4rem 0 1.15rem; }
+fieldset { margin: 0 0 .9rem; padding: .4rem .8rem .7rem; border: 1px solid var(--line); border-radius: .7rem; min-inline-size: 0; }
+legend { font-weight: 670; padding: 0 .2rem; }
+label.option { display: flex; align-items: baseline; gap: .6rem; padding: .26rem; cursor: pointer; }
+input[type="radio"] { margin: 0; accent-color: var(--blue); flex: none; }
+.feedback { min-height: 0; margin: .25rem 0 0; font-weight: 560; }
+.feedback:empty { display: none; }
+.good { color: #0e603e; }
+.retry { color: #87371f; }
+.summary { margin: .65rem 0 0; font-weight: 700; }
+.challenge { padding: 1rem; background: #fff7dc; border: 1px solid #ead491; border-radius: .8rem; margin-top: 1.35rem; }
+.challenge p, .exit p { margin: .35rem 0 .6rem; }
+textarea { margin: .2rem 0 .4rem; display: block; width: 100%; min-height: 5rem; border: 1px solid #aebdd5; background: #fff; border-radius: .45rem; padding: .5rem; resize: vertical; }
+summary { cursor: pointer; font-weight: 660; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.05rem; }
+.exit { margin-top: 1rem; }
+.print-only { display: none; }
+@media (max-width: 48rem) {
+  .layout { display: block; }
+  nav { position: static; margin-bottom: .85rem; }
+  #links { grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); }
+}
+@media print {
+  @page { size: letter portrait; margin: .55in; }
+  body { background: #fff; color: #000; font-size: 10pt; line-height: 1.2; }
+  header { color: #000; background: #fff; padding: 0 0 .16in; }
+  header p { color: #000; }
+  h1 { font-size: 21pt; }
+  h2 { font-size: 16pt; }
+  .layout { display: block; width: auto; margin: 0; }
+  nav, .actions, .summary, .feedback, details, .screen-only, textarea { display: none !important; }
+  .station, .exit { display: block !important; padding: 0; border: 0; border-radius: 0; }
+  .station + .station { break-before: page; }
+  .focus { margin: .06in 0 .16in; color: #000; }
+  fieldset { border: 0; margin: 0 0 .095in; padding: 0; break-inside: avoid; }
+  legend { padding: 0; }
+  label.option { display: inline-block; padding: .035in .16in .035in 0; }
+  .challenge { background: #fff; border: 0; margin-top: .13in; padding: 0; break-inside: avoid; }
+  .print-only { display: block; }
+  .answer-lines { height: .52in; background: none; border-bottom: 1px solid #888; position: relative; }
+  .answer-lines::before { content: ''; position: absolute; top: 50%; border-bottom: 1px solid #888; width: 100%; }
+  .exit { break-inside: avoid; margin-top: .17in; }
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="home-link screen-only" href="/">All classes</a>
+  <h1>Grade 8 English Final Review</h1>
+  <p><strong>Final exam</strong> Tuesday, December 15, 2026</p>
+  <p class="screen-only">Choose a station, check your answers, and try the challenge. Your progress stays in this browser.</p>
+  <p class="print-only">Name ___________________________________ &nbsp; Homeroom __________</p>
+  <p class="print-only">Circle an answer for each question. Write your challenge response, then explain one answer to a partner.</p>
+</header>
+<div class="layout">
+  <nav aria-label="Review stations">
+    <p id="score">0 questions solved</p>
+    <progress id="progress" value="0" max="1" aria-labelledby="score"></progress>
+    <div id="links"></div>
+    <div class="actions"><button id="print" type="button">Print review</button></div>
+  </nav>
+  <main id="review">
+    <noscript>Open this file in a browser with JavaScript enabled to use or print the review.</noscript>
+  </main>
+</div>
+<script>
+const stations = [
+  {
+    title: "There Will Come Soft Rains", focus: "Ray Bradbury · Setting, plot, and theme",
+    questions: [
+      ["Why does the house keep announcing the time and preparing meals?", ["Its automatic routines are still running.", "A new family has moved in.", "Neighbors send it instructions."], 0, "The house follows its programming even though the family is gone."],
+      ["Which clue most strongly suggests a sudden catastrophe?", ["The house prepares breakfast.", "The house plays music.", "The family’s silhouettes are left on a burned wall."], 2, "The silhouettes and the ruined surroundings point to a sudden destructive event."],
+      ["What happens first in the fire sequence?", ["The house collapses.", "A branch breaks through a window.", "A surviving voice repeats the date."], 1, "A branch crashes through a window, setting off the events that start the fire."],
+      ["Which theme is best supported by the ending?", ["Every machine can learn from its mistakes.", "Nature stops when human life disappears.", "Even advanced technology has limits."], 2, "The house can handle daily chores, but it cannot save itself from the fire."]
+    ],
+    extra: ["Why does the house’s reading of Sara Teasdale’s poem deepen the story’s theme?", ["The poem suggests nature will carry on even if people disappear.", "The poem explains how the house was programmed.", "The poem predicts that the family will return."], 0, "The poem imagines nature continuing without humans, echoing the world outside the house."],
+    challenge: "You’re the last reporter in town. Write a headline about the house and one sentence explaining what the house’s fate reveals about technology.",
+    sample: "‘Automated House Falls to Fire.’ The house can cook and clean, but its systems cannot overcome the fire."
+  },
+  {
+    title: "Edgar Allan Poe", focus: "Biography · Literary reputation and style",
+    questions: [
+      ["Who took Poe in as a child after his mother died?", ["The Bradbury family", "John and Frances Allan", "A family of newspaper editors"], 1, "John and Frances Allan took him in. He used Allan as part of his name."],
+      ["Which work is a poem by Poe?", ["“Sorry, Wrong Number”", "“There Will Come Soft Rains” by Ray Bradbury", "“The Raven”"], 2, "Poe wrote “The Raven,” a poem about a grief-stricken speaker and a mysterious visitor."],
+      ["Which pair best describes effects Poe is known for creating?", ["Dread and suspense", "Celebration and playful banter", "Calm and reassurance"], 0, "Poe is known for using sound, repetition, and unsettling details to create suspense and dread."],
+      ["What is the strongest connection between Poe’s style and “The Tell-Tale Heart”?", ["A detailed timeline makes it a biography.", "Repetition and sound build psychological tension.", "The story teaches readers how to solve a crime through physical clues."], 1, "Repeated words and the increasingly troubling sound pull readers into the narrator’s fear."]
+    ],
+    extra: ["Which event happened first in Poe’s life?", ["He entered West Point.", "He attended the University of Virginia.", "He published “The Murders in the Rue Morgue.”"], 1, "Poe attended the University of Virginia in 1826, entered West Point in 1830, and published his detective story later."],
+    challenge: "Give Poe a 30-second introduction. Include one fact from his biography and connect one feature of his writing to a moment in “The Tell-Tale Heart.”",
+    sample: "John and Frances Allan raised Poe after his mother died. In “The Tell-Tale Heart,” Poe builds suspense through the sound the narrator believes is the old man’s beating heart."
+  },
+  {
+    title: "The Tell-Tale Heart", focus: "Edgar Allan Poe · Narrator, motive, and suspense",
+    questions: [
+      ["What reason does the narrator give for targeting the old man?", ["He wants the old man’s money.", "He believes the old man will call the police.", "He is disturbed by the old man’s eye."], 2, "The narrator admits the old man never wronged him and fixates on the eye."],
+      ["How does the narrator hide the evidence?", ["He hides the body beneath the floorboards.", "He locks the body inside a closet.", "He takes the body out through a window."], 0, "The narrator conceals the body under the floorboards and later sits above it."],
+      ["What leads the narrator to confess?", ["The officers uncover the body.", "He hears a sound he believes is the old man’s heartbeat.", "A neighbor identifies him to the officers."], 1, "The narrator believes the officers can hear the sound too, but the story gives us only his account of it."],
+      ["Why should readers question the narrator’s account?", ["He tells the story from the officers’ perspective.", "He admits he never entered the room.", "His disturbing actions undercut his repeated claims of sanity."], 2, "The gap between his self-description and his behavior makes him an unreliable narrator."]
+    ],
+    extra: ["How does first-person narration help create suspense?", ["It shows each officer’s private thoughts.", "It tells us exactly what everyone hears.", "It limits us to the narrator’s increasingly frantic account."], 2, "We see and hear events through the narrator and have to decide how much to believe."],
+    challenge: "Play detective. Name one thing the narrator claims and one detail that makes the claim doubtful. Explain the connection.",
+    sample: "He insists he is sane and cites his careful planning. His obsession with the eye and his certainty that the officers hear the heartbeat make that self-portrait doubtful."
+  },
+  {
+    title: "Sorry, Wrong Number", focus: "Lucille Fletcher · Radio drama, sound, and suspense",
+    questions: [
+      ["What does Mrs. Stevenson first overhear?", ["Two men planning a murder.", "An operator calling the police.", "Her husband arranging to come home."], 0, "A crossed telephone connection lets Mrs. Stevenson overhear the murder plan."],
+      ["What keeps the suspense rising after the call?", ["She finds an eyewitness who knows the address.", "Her calls for help fail to get anyone to her in time.", "The men tell her directly where the crime will happen."], 1, "Her repeated attempts to get help delay a rescue while time runs out."],
+      ["Why does the passing train matter to the plan?", ["It gives Mrs. Stevenson a chance to leave.", "It carries the police to her house.", "Its noise can cover the victim’s screams."], 2, "The murder is timed to take advantage of the train’s noise."],
+      ["What does the ending reveal about Mrs. Stevenson?", ["She was the intended victim.", "She misunderstood a harmless conversation.", "She found the victim just in time."], 0, "The person trying to prevent the murder turns out to be its target."]
+    ],
+    challenge: "You’re the radio director. Choose a sound cue from the drama and explain what the audience learns or feels when it hears that sound.",
+    sample: "The passing train creates dread because its noise signals that the time mentioned in the murder plan has arrived."
+  },
+  {
+    title: "Irony in the Stories", focus: "Situational, dramatic, and verbal irony",
+    questions: [
+      ["The house prepares breakfast as usual, although no family is alive to eat it. Which type of irony best fits?", ["Verbal", "Situational", "Dramatic"], 1, "We expect a breakfast routine to serve people. The house continues the routine even though the people are gone."],
+      ["The readers know the body is under the floor while the officers appear unaware. Which type of irony best fits?", ["Dramatic", "Situational", "Verbal"], 0, "The audience knows something the officers appear not to know."],
+      ["Mrs. Stevenson tries to save someone else, but she turns out to be the target. Which type best describes that reversal?", ["Dramatic", "Verbal", "Situational"], 2, "The outcome reverses her expectation that she is trying to save someone else."],
+      ["Imagine a listener hears the phone cut out and says, “Well, that’s helpful!” What kind of irony is in this invented line?", ["Situational", "Verbal", "Dramatic"], 1, "The listener says the failure is helpful to express the opposite meaning."]
+    ],
+    challenge: "Choose a moment from one of the stories. Explain the expectation and what actually happens, or explain what the audience knows that a character does not. Name the type of irony.",
+    sample: "Situational irony: Mrs. Stevenson expects to help another person. The murder she tries to stop is her own."
+  },
+  {
+    title: "Grammar Module 1", focus: "Sentences and fragments · Subjects and predicates · Sentence types",
+    questions: [
+      ["Which group of words is a fragment?", ["The old house spoke at dawn.", "When the telephone rang upstairs.", "Did you hear the train?"], 1, "When makes this a dependent clause. It needs a main clause to complete the thought."],
+      ["What is the complete subject in “The bright lights above the door went out”?", ["The bright lights above the door", "The bright lights", "Went out"], 0, "The complete subject includes lights and the words that describe or identify them."],
+      ["What are the simple subject and the complete predicate in “The nervous caller from upstairs whispered into the phone”?", ["Upstairs and whispered", "Caller and whispered", "Caller and whispered into the phone"], 2, "Caller is the main word in the subject. The complete predicate includes whispered and what follows it."],
+      ["Which sentence type is “Please check the front door.”?", ["Imperative", "Interrogative", "Exclamatory", "Declarative"], 0, "It gives a request. The subject you is understood."],
+      ["Which line is an exclamatory sentence?", ["Did the clock stop?", "The clock stopped at midnight.", "What a deafening noise that was!", "Check the clock."], 2, "An exclamatory sentence expresses strong feeling."],
+      ["Which line is a correctly punctuated interrogative sentence?", ["The caller heard a noise?", "What did the caller hear?", "Please listen closely?"], 1, "An interrogative sentence asks a question and normally ends in a question mark."]
+    ],
+    extra: ["What are the compound subject and compound verb in “The timer and the bell clicked and buzzed”?", ["Subject: timer and bell. Verb: clicked and buzzed.", "Subject: timer. Verb: clicked and buzzed.", "Subject: timer and bell. Verb: buzzed."], 0, "Two subjects share two actions. And connects each pair."],
+    challenge: "Fix the fragment “When the lights went out.” Then rewrite your completed thought as a question and add the correct end marks.",
+    sample: "When the lights went out, the room fell silent. Did the room fall silent when the lights went out?"
+  },
+  {
+    title: "Grammar Module 2", focus: "Nouns, pronouns, and adjectives",
+    questions: [
+      ["Which word is a proper noun?", ["writer", "Edgar Allan Poe", "classroom"], 1, "Edgar Allan Poe names a specific person. A name can contain more than one word."],
+      ["Which expression is a compound noun?", ["very quiet", "several minutes", "telephone operator"], 2, "Telephone and operator work together to name one kind of worker."],
+      ["Which words are pronouns in “Lena called because she wanted to warn them”?", ["Lena and she", "she and them", "called and warn"], 1, "She refers to Lena, and them refers to the people Lena wanted to warn."],
+      ["In “The anxious caller waited,” what does anxious modify?", ["The noun caller", "The verb waited", "The article the"], 0, "Anxious is an adjective that describes the caller."],
+      ["Which pair lists an abstract noun first and a concrete noun second?", ["telephone, courage", "courage, telephone", "fear, honesty"], 1, "Courage names an idea or quality. A telephone is a physical object."],
+      ["What is the antecedent of who in “The neighbor who heard the noise called for help”?", ["noise", "help", "neighbor"], 2, "Who is a relative pronoun that refers to the neighbor."],
+      ["Which word is a proper adjective in “The class read an American radio play”?", ["American", "radio", "play"], 0, "American comes from the proper noun America and describes the play."],
+      ["What is the adjective in “The house was silent after the fire”?", ["house", "after", "silent"], 2, "Silent describes the house. An adjective can come after a linking verb."]
+    ],
+    challenge: "Write two sentences about a mysterious object. Use a compound noun, a pronoun with a clear antecedent, and an adjective. Label each.",
+    sample: "‘A dusty flashlight lay on the steps. It flickered.’ Flashlight is the compound noun, it is the pronoun that refers to flashlight, and dusty is the adjective."
+  },
+  {
+    title: "Grammar Module 3", focus: "Verbs and adverbs · Prepositions · Conjunctions · Interjections",
+    questions: [
+      ["In “The reporter opened the window,” why is opened a transitive verb?", ["It shows what the reporter is like.", "Window receives the action.", "It has a helping verb."], 1, "A transitive action verb has a direct object. Opened what? The window."],
+      ["Which sentence contains an intransitive action verb?", ["The window looked dirty.", "The reporter moved the chair.", "The caller waited by the door."], 2, "Waited has no direct object. By the door tells where the caller waited."],
+      ["In “The hallway grew dark,” what kind of verb is grew?", ["Linking", "Helping", "Transitive action"], 0, "Grew links the subject hallway to dark, which describes it."],
+      ["What is the complete verb phrase in “The house had already served breakfast”?", ["had already", "had served", "already served"], 1, "Had is the helping verb and served is the main verb. Already is an adverb."],
+      ["In “The voice spoke surprisingly softly,” what does surprisingly modify?", ["voice", "spoke", "softly"], 2, "Surprisingly modifies softly, an adverb that tells how the voice spoke."],
+      ["What is the object of the preposition in “The note slid under the front door”?", ["door", "under", "note"], 0, "Under is the preposition, and door is its object."],
+      ["Which pair completes “___ the operator ___ the detective answered” to show that both failed to answer?", ["Either … or", "Neither … nor", "Both … and"], 1, "Neither … nor joins the two parts and shows that neither person answered."],
+      ["Which conjunction signals contrast in “The room was silent, ___ the caller refused to hang up”?", ["so", "or", "but"], 2, "But connects the two clauses and signals contrast."],
+      ["Which word is an interjection in “Yikes! That sound came from upstairs”?", ["Yikes", "sound", "upstairs"], 0, "Yikes expresses a sudden reaction."]
+    ],
+    extra: ["Which word introduces the dependent clause in “We waited because the line was busy”?", ["waited", "because", "busy"], 1, "Because is a subordinating conjunction that introduces the reason we waited."],
+    challenge: "Write a short radio-drama line with an interjection, a helping verb plus a main verb, an adverb, and a prepositional phrase. Label all four.",
+    sample: "‘Wow! Someone has quietly slipped behind the curtain.’ Wow is the interjection, has slipped is the verb phrase, quietly is the adverb, and behind the curtain is the prepositional phrase."
+  }
+];
+
+for (const station of stations) {
+  if (station.extra) station.questions.push(station.extra);
+}
+
+const review = document.querySelector("#review");
+const links = document.querySelector("#links");
+const score = document.querySelector("#score");
+const progress = document.querySelector("#progress");
+const storageKey = "grade8-english-final-review-2026";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
+const checked = new Set(Array.isArray(saved.checked) ? saved.checked : []);
+const answers = saved.answers || {};
+const notes = saved.notes || {};
+const totalQuestions = stations.reduce((sum, station) => sum + station.questions.length, 0);
+let active = Number.isInteger(saved.active) && saved.active >= 0 && saved.active < stations.length ? saved.active : 0;
+progress.max = totalQuestions;
+
+function persist() {
+  try { localStorage.setItem(storageKey, JSON.stringify({answers, notes, checked: [...checked], active})); } catch {}
+}
+
+function renderFeedback(all = false) {
+  let solved = 0;
+  stations.forEach((station, index) => {
+    if (!all && index !== active) return;
+    let correct = 0;
+    station.questions.forEach((question, number) => {
+      const key = `${index}-${number}`;
+      if (!checked.has(key)) return;
+      const input = review.querySelector(`input[name="q-${key}"]:checked`);
+      const message = review.querySelector(`#feedback-${key}`);
+      if (!input) {
+        message.className = "feedback retry";
+        message.textContent = "Choose an answer and check again.";
+        return;
+      }
+      const right = Number(input.value) === question[2];
+      if (right) correct += 1;
+      message.className = right ? "feedback good" : "feedback retry";
+      message.textContent = right ? `Correct. ${question[3]}` : "Try again. Explain what made you choose that answer, then look for a better clue.";
+    });
+    if (station.questions.some((_, number) => checked.has(`${index}-${number}`))) {
+      review.querySelector(`#summary-${index}`).textContent = `${correct} of ${station.questions.length} solved at this station.`;
+    }
+  });
+  stations.forEach((station, index) => {
+    station.questions.forEach((question, number) => {
+      const key = `${index}-${number}`;
+      if (checked.has(key) && answers[key] === question[2]) solved += 1;
+    });
+  });
+  score.textContent = `${solved} of ${totalQuestions} questions solved`;
+  progress.value = solved;
+}
+
+function showStation(index, focus = true) {
+  active = index;
+  for (const [number, station] of review.querySelectorAll(".station").entries()) {
+    station.hidden = index !== number;
+    if (number === index) links.children[number].setAttribute("aria-current", "step");
+    else links.children[number].removeAttribute("aria-current");
+  }
+  if (focus) {
+    review.querySelector(`#station-title-${index}`).focus();
+    persist();
+  }
+}
+
+function escapeText(value) {
+  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+}
+
+stations.forEach((station, index) => {
+  const section = document.createElement("section");
+  section.className = "station";
+  section.setAttribute("aria-labelledby", `station-title-${index}`);
+  section.innerHTML = `
+    <h2 tabindex="-1" id="station-title-${index}">${index + 1}. ${escapeText(station.title)}</h2>
+    <p class="focus">${escapeText(station.focus)}</p>
+    ${station.questions.map(([prompt, options], number) => {
+      const key = `${index}-${number}`;
+      return `<fieldset><legend>${number + 1}. ${escapeText(prompt)}</legend>
+        ${options.map((option, choice) => `<label class="option"><input class="screen-only" type="radio" name="q-${key}" value="${choice}" aria-describedby="feedback-${key}">${String.fromCharCode(65 + choice)}. ${escapeText(option)}</label>`).join("")}
+        <p class="feedback" id="feedback-${key}"></p></fieldset>`;
+    }).join("")}
+    <button class="primary screen-only check" type="button">Check answers</button>
+    <p class="summary" id="summary-${index}" role="status"></p>
+    <div class="challenge">
+      <h3>Challenge</h3>
+      <label for="notes-${index}">${escapeText(station.challenge)}</label>
+      <textarea id="notes-${index}" placeholder="Write your response here"></textarea>
+      <div class="print-only answer-lines"></div>
+      <details><summary>See a sample response</summary><p>${escapeText(station.sample)}</p></details>
+    </div>
+    ${index === stations.length - 1 ? `<aside class="exit"><h3>Exit ticket</h3>
+      <label for="exit-ticket">Which topic will you review again before December 15? Write one question you still have.</label>
+      <textarea id="exit-ticket"></textarea><div class="print-only answer-lines"></div></aside>` : ""}
+    <div class="actions">
+      ${index > 0 ? '<button type="button" class="previous">Previous station</button>' : ""}
+      ${index < stations.length - 1 ? '<button type="button" class="next">Next station</button>' : '<button type="button" class="first">Back to station 1</button>'}
+    </div>`;
+
+  section.querySelectorAll("input").forEach(input => {
+    const key = input.name.slice(2);
+    input.checked = answers[key] === Number(input.value);
+    input.addEventListener("change", () => {
+      checked.delete(key);
+      answers[key] = Number(input.value);
+      section.querySelector(`#feedback-${key}`).textContent = "";
+      section.querySelector(".summary").textContent = "Check again after changing an answer.";
+      renderFeedback();
+      persist();
+    });
+  });
+  section.querySelectorAll("textarea").forEach(field => {
+    field.value = notes[field.id] || "";
+    field.addEventListener("input", () => {
+      notes[field.id] = field.value;
+      persist();
+    });
+  });
+  section.querySelector(".check").addEventListener("click", () => {
+    station.questions.forEach((_, number) => checked.add(`${index}-${number}`));
+    renderFeedback();
+    persist();
+  });
+  section.querySelector(".previous")?.addEventListener("click", () => showStation(index - 1));
+  section.querySelector(".next")?.addEventListener("click", () => showStation(index + 1));
+  section.querySelector(".first")?.addEventListener("click", () => showStation(0));
+  review.append(section);
+  const link = document.createElement("button");
+  link.type = "button";
+  link.textContent = `${index + 1}. ${station.title}`;
+  link.addEventListener("click", () => showStation(index));
+  links.append(link);
+});
+
+document.querySelector("#print").addEventListener("click", () => window.print());
+showStation(active, false);
+renderFeedback(true);
+</script>
+</body>
+</html>

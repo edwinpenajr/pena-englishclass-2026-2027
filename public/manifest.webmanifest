@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "Grade 8 English Final Review",
+  "short_name": "English Review",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f2f5fb",
+  "theme_color": "#152b54",
+  "icons": [
+    {
+      "src": "/classroom-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/classroom-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

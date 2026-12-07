@@ -1,6 +1,6 @@
 import { questionBanks } from './practice-questions.js';
 
-const storage = {
+export const storage = {
   read(key, fallback) {
     try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
     catch { return fallback; }

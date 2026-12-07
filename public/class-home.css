@@ -90,3 +90,33 @@ h2 { margin: 0 0 .7rem; font-size: clamp(1.2rem, 3vw, 1.55rem); }
   .class-header { grid-template-columns: 1fr; }
   .class-grid { grid-template-columns: 1fr; }
 }
+
+.resource-sections { display: grid; gap: .85rem; margin-top: 1.2rem; }
+
+.resource-panel {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: #fff;
+  scroll-margin-top: 1rem;
+}
+
+.resource-panel:target { border-color: #9a77b8; }
+.resource-panel p { margin: 0; color: var(--muted); }
+.resource-panel .exam-date { color: var(--plum); font-weight: 700; margin: -.25rem 0 .5rem; }
+
+.resource-action {
+  display: inline-block;
+  margin-top: .8rem;
+  padding: .58rem .95rem;
+  border-radius: .55rem;
+  color: #fff;
+  background: var(--plum);
+  text-decoration: none;
+  font-weight: 650;
+}
+
+.resource-action:hover { background: #493465; }
+.resource-list { margin: 0; padding-left: 1.25rem; }
+.resource-list li + li { margin-top: .55rem; }
+.resource-list a { color: var(--plum); font-weight: 650; text-underline-offset: .18em; }

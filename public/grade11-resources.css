@@ -1,0 +1,44 @@
+.resource-panel {
+  margin-top: 1.25rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.worksheet-text { max-width: 75ch; }
+.worksheet-text .question { margin-block-start: .85rem; font-weight: 650; }
+.worksheet-text .choice { padding-inline-start: 1.15rem; }
+.writing-line { min-height: 1.8rem; border-bottom: 1px solid var(--border); }
+.resource-panel li { padding-inline-start: .2rem; margin-block: .35rem; }
+
+@media print {
+  .site { width: auto; margin: 0; }
+  .hero { padding: 0; color: #000; background: transparent; }
+  .hero h1 { font-size: 2rem; }
+  .hero .teacher { color: #333; }
+  .home-link { display: none; }
+  .resource-panel { padding: .5rem 0; border: 0; }
+  h2, .question { break-after: avoid; }
+}
+.resource-panel table {
+  width: 100%;
+  margin-block: .8rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.resource-panel th,
+.resource-panel td {
+  padding: .45rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.resource-panel caption {
+  margin-bottom: .3rem;
+  text-align: left;
+  font-weight: 650;
+}

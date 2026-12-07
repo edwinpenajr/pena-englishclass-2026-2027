@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Practice for the eighth-grade English final with eight self-checking review stations.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#152b54">
+<meta name="theme-color" content="#193a30">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/classroom-icon-192.png">
 <link rel="apple-touch-icon" href="/classroom-icon-192.png">
 <title>Grade 8 English Final Review</title>
 <style>
-:root { color-scheme: light; --ink: #162943; --muted: #46596f; --blue: #2447be; --line: #dce4f1; --paper: #f2f5fb; --white: #fff; }
+:root { color-scheme: light; --ink: #20382e; --muted: #435d51; --blue: #285340; --line: #b8c8b9; --paper: #f9f5e9; --white: #fff; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
-header { background: #152b54; color: white; padding: 2.5rem max(1rem, calc((100% - 74rem) / 2)); }
-header .home-link { display: inline-block; color: #e2eaff; font-weight: 650; margin-bottom: .9rem; text-underline-offset: .2em; }
-header p { margin: .25rem 0 0; color: #e2eaff; }
+header { background: #193a30; color: white; padding: 2.5rem max(1rem, calc((100% - 74rem) / 2)); }
+header .home-link { display: inline-block; color: #fff6dc; font-weight: 650; margin-bottom: .9rem; text-underline-offset: .2em; }
+header p { margin: .25rem 0 0; color: #fff6dc; }
 h1 { margin: .15rem 0 .5rem; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.06; letter-spacing: -.035em; }
 h2 { margin: 0; line-height: 1.2; font-size: clamp(1.55rem, 4vw, 2.3rem); }
 h3 { margin: 0 0 .45rem; }
@@ -27,8 +27,8 @@ nav p { margin: .1rem 0 .6rem; font-weight: 700; }
 progress { display: block; width: 100%; height: .65rem; accent-color: var(--blue); margin: 0 0 .8rem; }
 #links { display: grid; gap: .3rem; }
 button, textarea { font: inherit; color: inherit; }
-button { padding: .5rem .78rem; background: #fff; font-weight: 650; border: 1px solid #aebdd5; border-radius: .58rem; cursor: pointer; min-height: 42px; }
-button:hover, button[aria-current="step"] { background: #eaf0ff; border-color: var(--blue); }
+button { padding: .5rem .78rem; background: #fff; font-weight: 650; border: 1px solid #aebdd5; border-radius: .58rem; cursor: pointer; min-height: 44px; }
+button:hover, button[aria-current="step"] { background: #e5efdf; border-color: var(--blue); }
 button.primary { color: white; background: var(--blue); border-color: var(--blue); }
 button.primary:hover { background: #173596; }
 nav button { text-align: left; }
@@ -50,6 +50,14 @@ summary { cursor: pointer; font-weight: 660; }
 .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.05rem; }
 .exit { margin-top: 1rem; }
 .print-only { display: none; }
+.review-checklist { margin: .75rem 0 0; border-top: 1px solid var(--line); padding-top: .55rem; }
+.review-checklist summary { min-height: 44px; padding-top: .55rem; }
+.checklist { display: grid; gap: .35rem; }
+.check-line { display: flex; min-height: 44px; gap: .5rem; align-items: center; }
+.check-line input { width: 1.1rem; height: 1.1rem; flex: 0 0 auto; accent-color: var(--blue); }
+.review-checklist .storage-status { margin-top: .55rem; color: var(--muted); font-size: .9rem; font-weight: 400; }
+.grade-links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.grade-links a { min-height: 44px; margin-bottom: .25rem !important; }
 @media (max-width: 48rem) {
   .layout { display: block; }
   nav { position: static; margin-bottom: .85rem; }
@@ -80,7 +88,7 @@ summary { cursor: pointer; font-weight: 660; }
 </head>
 <body>
 <header>
-  <a class="home-link screen-only" href="/8th-grade">8th Grade English</a>
+  <div class="grade-links screen-only"><a class="home-link" href="/">Classroom Hub</a><a class="home-link" href="/8th-grade">8th Grade English</a><a class="home-link" href="/11th-grade">11th Grade English</a></div>
   <h1>Grade 8 English Final Review</h1>
   <p><strong>Final exam</strong> Tuesday, December 15, 2026</p>
   <p class="screen-only">Choose a station, check your answers, and try the challenge. Your progress stays in this browser.</p>
@@ -92,6 +100,7 @@ summary { cursor: pointer; font-weight: 660; }
     <p id="score">0 questions solved</p>
     <progress id="progress" value="0" max="1" aria-labelledby="score"></progress>
     <div id="links"></div>
+    <details class="review-checklist screen-only"><summary>Practice checklist</summary><div data-checklist="8-final"><div class="checklist"><label class="check-line"><input type="checkbox" name="lit"> Review the four literature and biography stations.</label><label class="check-line"><input type="checkbox" name="irony"> Explain one example of irony.</label><label class="check-line"><input type="checkbox" name="grammar"> Practice grammar Modules 1–3.</label><label class="check-line"><input type="checkbox" name="retry"> Retry any questions you missed.</label></div><p class="storage-status" role="status">Your checklist stays in this browser.</p></div></details>
     <div class="actions"><button id="print" type="button">Print review</button></div>
   </nav>
   <main id="review">
@@ -349,5 +358,6 @@ const stationLink = /^#station-([1-8])$/.exec(window.location.hash);
 showStation(stationLink ? Number(stationLink[1]) - 1 : active, false);
 renderFeedback(true);
 </script>
+<script type="module" src="/practice.js"></script>
 </body>
 </html>
